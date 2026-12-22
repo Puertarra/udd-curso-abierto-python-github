@@ -1,0 +1,3 @@
+# Lo necesario para trabajar el curso en Codespaces o en tu computador (Colab ya lo trae)
+ipykernel
+jupyterlab

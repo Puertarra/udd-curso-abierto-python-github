@@ -1,0 +1,17 @@
+Curso abierto de Python y GitHub (UDD)
+© 2026 Andrés Leiva-Araos
+
+El contenido de este repositorio (notebooks, textos, ejercicios, imágenes y datos)
+se distribuye bajo la licencia Creative Commons Atribución-NoComercial-CompartirIgual
+4.0 Internacional (CC BY-NC-SA 4.0).
+
+Puedes copiarlo, adaptarlo y redistribuirlo siempre que:
+  - cites al autor y el repositorio original, e indiques si hiciste cambios;
+  - no lo uses con fines comerciales;
+  - distribuyas tus adaptaciones bajo la misma licencia.
+
+Resumen: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+Texto legal: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es
+
+El código de la carpeta checks/ y de las Actions del repositorio se distribuye bajo
+la licencia MIT (ver LICENSE-CODE).

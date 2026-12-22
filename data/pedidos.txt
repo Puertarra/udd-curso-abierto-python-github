@@ -1,0 +1,9 @@
+# sku;cantidad;precio_unitario
+A1;2;649990
+B7;3;12990
+
+C3;uno;24990
+D4;1;159990;extra
+E5;0;39990
+F6;4;19990
+G7; 5 ; 4990

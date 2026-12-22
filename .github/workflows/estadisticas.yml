@@ -1,0 +1,38 @@
+# Guarda cada semana las estadísticas de acceso en la rama estadisticas (GitHub conserva solo 14 días).
+# Necesita el secreto TRAFFIC_TOKEN: un token de granularidad fina con permiso "Administration: read"
+# sobre este repositorio.
+name: Guardar estadísticas
+
+on:
+  schedule:
+    - cron: "41 11 * * 1"   # los lunes, 08:41 en Chile continental (UTC-3)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  guardar:
+    if: github.repository == 'Puertarra/udd-curso-abierto-python-github'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - name: Preparar la rama estadisticas
+        run: |
+          git clone --branch estadisticas --single-branch "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -b estadisticas && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"; }
+      - name: Consultar GitHub
+        working-directory: datos
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: python ../main/.github/scripts/guardar_estadisticas.py
+      - name: Commit y push
+        working-directory: datos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: estadísticas $(date +%Y-%m-%d)"
+          git push origin estadisticas
