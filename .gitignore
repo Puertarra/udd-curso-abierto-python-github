@@ -1,3 +1,6 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# Módulo de ejemplo que crea el notebook 09
+notebooks/fibo.py

@@ -1,6 +1,6 @@
 # Curso abierto de Python y GitHub (UDD)
 
-Curso gratuito de autoinstrucción para aprender las bases de **Python** y de **Git y GitHub** que pide un programa de formación en desarrollo de software. Son 13 notebooks, unas 24 horas, con ejercicios de dificultad creciente y pruebas automáticas que corres tú mismo. No hay profesores, notas ni plazos: avanzas a tu ritmo.
+Curso gratuito de autoinstrucción para aprender las bases de **Python** y de **Git y GitHub** que pide un programa de formación en desarrollo de software. Son 13 notebooks, unas 35 horas, con ejercicios de dificultad creciente y pruebas automáticas que corres tú mismo. No hay profesores, notas ni plazos: avanzas a tu ritmo.
 
 *Actividad de masificación del programa Desarrollador Fullstack de Agentes Conversacionales de Sistemas de IA de la Universidad del Desarrollo, financiado por CORFO.*
 
@@ -10,17 +10,17 @@ Curso gratuito de autoinstrucción para aprender las bases de **Python** y de **
 
 | # | Notebook | Horas | Abrir en Colab |
 |---|---|---|---|
-| 01 | Entorno y primeros pasos | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/01_entorno_y_primeros_pasos.ipynb) |
+| 01 | Entorno y primeros pasos | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/01_entorno_y_primeros_pasos.ipynb) |
 | 02 | GitHub I: tu repositorio | 1,5 | Necesita terminal: Codespaces o tu computador |
 | 03 | GitHub II: fork, rama y pull request | 1,5 | Necesita terminal: Codespaces o tu computador |
-| 04 | Strings y listas | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/04_strings_y_listas.ipynb) |
-| 05 | Diccionarios, tuplas y conjuntos | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/05_diccionarios_tuplas_y_conjuntos.ipynb) |
-| 06 | Booleanos, `if` y `while` | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/06_booleanos_if_y_while.ipynb) |
-| 07 | `for` e iteración idiomática | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/07_for_e_iteracion_idiomatica.ipynb) |
-| 08 | Funciones y alcance | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/08_funciones_y_alcance.ipynb) |
-| 09 | Lambda, generadores y módulos | 1,5 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/09_lambda_generadores_y_modulos.ipynb) |
-| 10 | Archivos, excepciones y depuración | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/10_archivos_excepciones_y_depuracion.ipynb) |
-| 11 | Clases y objetos | 2 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/11_clases_y_objetos.ipynb) |
+| 04 | Strings y listas | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/04_strings_y_listas.ipynb) |
+| 05 | Diccionarios, tuplas y conjuntos | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/05_diccionarios_tuplas_y_conjuntos.ipynb) |
+| 06 | Booleanos, `if` y `while` | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/06_booleanos_if_y_while.ipynb) |
+| 07 | `for` e iteración idiomática | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/07_for_e_iteracion_idiomatica.ipynb) |
+| 08 | Funciones y alcance | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/08_funciones_y_alcance.ipynb) |
+| 09 | Lambda, generadores y módulos | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/09_lambda_generadores_y_modulos.ipynb) |
+| 10 | Archivos, excepciones y depuración | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/10_archivos_excepciones_y_depuracion.ipynb) |
+| 11 | Clases y objetos | 3 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/11_clases_y_objetos.ipynb) |
 | 12 | Proyecto final 1: archivos CSV | 2,5 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/12_proyecto_csv.ipynb) |
 | 13 | Proyecto final 2: máquina Enigma | 2,5 | [Abrir](https://colab.research.google.com/github/Puertarra/udd-curso-abierto-python-github/blob/main/notebooks/13_proyecto_enigma.ipynb) |
 
@@ -32,13 +32,27 @@ Elige dónde trabajar. No necesitas pagar nada ni usar servicios de inteligencia
 
 | Dónde | Cómo | Ventajas |
 |---|---|---|
-| **GitHub Codespaces** (recomendado) | Crea una cuenta en GitHub. Haz el notebook 01 en Colab o aquí mismo, y después de crear tu fork en el notebook 03, abre tu fork con **Code → Codespaces → Create codespace on main** | Todo en el navegador, con terminal y Git listos. La cuenta gratuita de GitHub trae horas mensuales de Codespaces suficientes para el curso (revisa los límites vigentes en tu cuenta) |
+| **GitHub Codespaces** (recomendado) | Crea una cuenta en GitHub. Haz el notebook 01 en Colab o aquí mismo, y después de crear tu fork en el notebook 03, abre tu fork con **Code → Cloud → Create codespace on main** | Todo en el navegador, con terminal y Git listos. La cuenta gratuita de GitHub trae horas mensuales de Codespaces suficientes para el curso: lee [Usar Codespaces sin gastar de más](#usar-codespaces-sin-gastar-de-más) |
 | **Google Colab** | Usa los enlaces *Abrir* de la tabla | Sin instalar nada. No sirve para los notebooks 02 y 03, que necesitan terminal |
 | **Tu computador** | Instala Python 3.10 o superior, Git y VS Code (o Jupyter). Clona tu fork, crea un entorno con `python -m venv .venv` e instala `pip install -r requirements.txt` | Trabajas sin conexión |
 
+## Usar Codespaces sin gastar de más
+
+Cada codespace es una máquina virtual en la nube que usa la cuota gratuita de tu cuenta de GitHub. Estos datos te ayudan a no agotarla.
+
+1. **Crear y abrir.** En la página de tu fork: **Code → Cloud → Create codespace on main**. Para volver a uno que ya creaste, entra a [github.com/codespaces](https://github.com/codespaces).
+2. **Elegir el kernel.** El codespace ya trae configurado el Python del curso. Si al ejecutar la primera celda VS Code pide **Select Kernel**, elige **Python Environments → Python 3.12**. Se hace una sola vez.
+3. **La máquina.** La básica tiene 2 núcleos, 8 GB de memoria y 32 GB de disco. Puedes verlo en la terminal con `nproc`, `free -h` y `df -h /workspaces`. En `free -h`, la columna que importa es **available**: la memoria que de verdad queda libre.
+4. **La cuota.** Una cuenta gratuita incluye cada mes 120 horas-núcleo de cómputo y 15 GB-mes de almacenamiento. Con una máquina de 2 núcleos, eso equivale a 60 horas de uso, de sobra para el curso. Se descuenta según el tiempo que el codespace está encendido, no por horas completas. Revisa tu consumo en **Settings → Billing and licensing**.
+5. **Stop y Delete no son lo mismo.** *Stop* apaga la máquina y deja de gastar cómputo, pero el disco sigue ocupando almacenamiento. *Delete* borra el codespace y todo lo que no subiste con `git push`. Las dos opciones están en el menú **…** de cada codespace en [github.com/codespaces](https://github.com/codespaces). Si no lo apagas, se detiene solo después de 30 minutos sin actividad.
+6. **Un codespace a la vez.** Cada codespace es una máquina distinta: dos encendidos gastan el doble.
+7. **Ajusta tu cuenta.** En **Settings → Codespaces**, baja el *Default idle timeout* (por ejemplo, a 15 minutos) y el *Default retention period*, para que los codespaces se apaguen y se borren antes.
+8. **Sin sorpresas en la cuenta.** Si no registras un medio de pago, GitHub no te cobra: al agotar la cuota, los codespaces dejan de funcionar hasta el mes siguiente.
+9. **Para experimentar.** Si quieres probar algo sin tocar tu fork, en [github.com/codespaces](https://github.com/codespaces) usa la plantilla **Blank**: crea un codespace que no está ligado a ningún repositorio.
+
 ## Guía de estudio
 
-**Ritmo sugerido: dos notebooks por semana**, el mismo de la publicación de las soluciones. Con unas 4 horas semanales terminas en siete semanas.
+**Ritmo sugerido: dos notebooks por semana**, el mismo de la publicación de las soluciones. Con unas 5 a 6 horas semanales terminas en siete semanas.
 
 **Cómo está hecho cada notebook.** Cada momento empieza con una **runa** que dice qué tipo de actividad es:
 

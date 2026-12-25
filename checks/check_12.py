@@ -6,7 +6,7 @@ import csv
 import pathlib
 import tempfile
 
-from checks._core import need, run
+from checks._core import need, own_tests, run
 from checks.check_08 import expect, function
 
 SAMPLE = ("id,first_name,last_name,email,gender,ip_address,city\n"
@@ -127,4 +127,4 @@ def p3(ns):
 
     run("P3 · Construir", [("El informe por defecto es correcto (y reemplaza un archivo anterior)", default),
                            ("También con otro género y otra cantidad", other),
-                           ("Generaste `informe_agentes.csv` para entregarlo", delivered)], ns)
+                           ("Generaste `informe_agentes.csv` para entregarlo", delivered), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

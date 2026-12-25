@@ -4,7 +4,7 @@ From this notebook on, the checks call the student's functions with many inputs.
 
 © 2026 Andrés Leiva-Araos. Código bajo licencia MIT (ver LICENSE-CODE).
 """
-from checks._core import clp, need, run
+from checks._core import clp, need, own_tests, run
 
 
 def function(ns, name):
@@ -115,4 +115,4 @@ def p3(ns):
             assert got.count("\n") == len(items) + 5, f"con {len(items)} producto(s) la boleta debe tener {len(items) + 6} líneas"
 
     run("P3 · Construir", [("`receipt_line` formatea montos positivos, negativos y cero", line),
-                           ("`build_receipt` funciona con uno, dos y tres productos", receipts)], ns)
+                           ("`build_receipt` funciona con uno, dos y tres productos", receipts), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

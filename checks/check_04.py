@@ -2,7 +2,7 @@
 
 © 2026 Andrés Leiva-Araos. Código bajo licencia MIT (ver LICENSE-CODE).
 """
-from checks._core import need, rerun, run
+from checks._core import need, own_tests, rerun, run
 
 OTHER_TEXT = "uno dos\ntres\ncuatro cinco seis\nsiete\nocho nueve\nfin del texto de prueba"
 OTHER_RUTS = ["1234567-4", "76.543.210-3", "10000013-k"]
@@ -111,5 +111,4 @@ def p3(ns):
     run("P3 · Construir", [
         ("`record` es una lista de cuatro strings", is_list),
         ("Cada campo cumple su regla", fields),
-        ("Funciona con otros registros y formatos de teléfono", others),
-    ], ns)
+        ("Funciona con otros registros y formatos de teléfono", others), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

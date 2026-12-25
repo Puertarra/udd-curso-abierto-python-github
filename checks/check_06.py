@@ -4,7 +4,7 @@
 """
 import math
 
-from checks._core import need, rerun, run
+from checks._core import need, own_tests, rerun, run
 
 
 # ---------------------------------------------------------------- P0
@@ -117,5 +117,4 @@ def p3(ns):
     run("P3 · Construir", [
         ("Calculaste `shipping` y `delivery_days`", defined),
         ("Son correctos con los datos de la celda", current),
-        ("Son correctos en siete combinaciones de datos", cases),
-    ], ns)
+        ("Son correctos en siete combinaciones de datos", cases), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

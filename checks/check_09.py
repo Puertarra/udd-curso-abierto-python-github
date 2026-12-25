@@ -7,7 +7,7 @@ import inspect
 import pathlib
 import tempfile
 
-from checks._core import need, run
+from checks._core import need, own_tests, run
 from checks.check_08 import expect, function
 
 
@@ -104,4 +104,4 @@ def p3(ns):
 
     run("P3 · Construir", [("`format_clp` y `apply_vat` son correctas", basics),
                            ("`parse_order` separa y convierte los campos", parse),
-                           ("`orders` es un generador que salta vacías y comentarios", generator)], ns)
+                           ("`orders` es un generador que salta vacías y comentarios", generator), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

@@ -6,7 +6,7 @@ import pathlib
 import re
 import tempfile
 
-from checks._core import need, run
+from checks._core import need, own_tests, run
 from checks.check_08 import expect, function
 
 
@@ -119,4 +119,4 @@ def p3(ns):
         raise AssertionError("con un archivo que no existe no lanza error: debería lanzar FileNotFoundError")
 
     run("P3 · Construir", [("Resume bien `pedidos.txt`", real_file), ("Resume bien otro archivo con errores de todo tipo", other_file),
-                           ("Si el archivo no existe, lanza `FileNotFoundError`", missing)], ns)
+                           ("Si el archivo no existe, lanza `FileNotFoundError`", missing), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

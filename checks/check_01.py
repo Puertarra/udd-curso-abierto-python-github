@@ -2,7 +2,7 @@
 
 © 2026 Andrés Leiva-Araos. Código bajo licencia MIT (ver LICENSE-CODE).
 """
-from checks._core import clp, need, run
+from checks._core import clp, need, own_tests, run
 
 NUMBER = (int, float)
 
@@ -129,5 +129,4 @@ def p3(ns):
         ("`receipt` es un texto", is_text),
         ("Tiene 8 líneas", eight_lines),
         ("Cada línea mide 41 caracteres", widths),
-        ("Montos, etiquetas y orden calzan con la especificación", content),
-    ], ns)
+        ("Montos, etiquetas y orden calzan con la especificación", content), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

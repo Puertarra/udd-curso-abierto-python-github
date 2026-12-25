@@ -90,6 +90,28 @@ def rerun(ns, marker, overrides):
     return scope
 
 
+TESTS_MARKER = "# P3 · Tus pruebas"
+
+
+def own_tests(ns, minimum=2):
+    """The student's own test cell for P3: at least ``minimum`` asserts, and all of them pass now.
+
+    The cell is the last input in the IPython history that starts with ``TESTS_MARKER``.
+    """
+    history = ns.get("In") or ns.get("_ih") or []
+    source = next((s for s in reversed(history) if s.lstrip().startswith(TESTS_MARKER)), None)
+    if source is None:
+        raise AssertionError(f"no encuentro tu celda de pruebas: debe empezar con `{TESTS_MARKER}` y debes haberla ejecutado")
+    count = sum(line.strip().startswith("assert ") for line in source.splitlines())
+    assert count >= minimum, f"tu celda de pruebas tiene {count} `assert` y debe tener al menos {minimum}"
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(source, dict(ns))  # noqa: S102  (the student's own tests, in his own kernel)
+    except AssertionError as exc:
+        detail = f": {exc}" if str(exc) else ""
+        raise AssertionError(f"una de tus pruebas falla{detail}; revisa tu código o el valor que esperabas")
+
+
 def run(label, checks, ns, notes=None):
     """Run ``checks`` (list of (description, function(ns))) and print a report in Spanish."""
     _CACHE.clear()
@@ -120,6 +142,8 @@ def run(label, checks, ns, notes=None):
     for note in notes or []:
         print(f"\n  ℹ️  {note}")
     if passed == total:
-        print("\n🎉 Peldaño logrado.")
+        step = label.split(" ·")[0]
+        after = "Terminaste el recorrido; P4 es opcional." if step == "P3" else "Puedes pasar al siguiente peldaño."
+        print(f"\n☑ {step} completado. {after}")
     else:
         print("\nRevisa lo marcado con ❌, corrige tu código, vuelve a ejecutar su celda y luego esta.")

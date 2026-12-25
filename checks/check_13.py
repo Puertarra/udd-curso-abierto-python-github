@@ -5,7 +5,7 @@
 import hashlib
 import random
 
-from checks._core import need, run
+from checks._core import need, own_tests, run
 from checks.check_08 import function
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -106,4 +106,4 @@ def p3(ns):
         pass
     run("P3 · Construir", [("Pasa la prueba de la central", central), ("Hace girar bien el rotor medio en un mensaje largo", long_message),
                            ("Es simétrica, nunca cifra una letra en sí misma y no arrastra estado", properties),
-                           ("Descifra el mensaje final", mission)], ns, notes)
+                           ("Descifra el mensaje final", mission), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns, notes)

@@ -2,7 +2,7 @@
 
 © 2026 Andrés Leiva-Araos. Código bajo licencia MIT (ver LICENSE-CODE).
 """
-from checks._core import need, rerun, run
+from checks._core import need, own_tests, rerun, run
 
 
 # ---------------------------------------------------------------- P0
@@ -101,4 +101,4 @@ def p3(ns):
         assert scope.get("top_category") == "alfa", f"con un empate, `top_category` da {scope.get('top_category')!r} y debería dar 'alfa'"
 
     run("P3 · Construir", [("Las cuatro variables son correctas", current), ("También con otras ventas", other),
-                           ("El empate se resuelve por orden alfabético", tie)], ns)
+                           ("El empate se resuelve por orden alfabético", tie), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

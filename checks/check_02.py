@@ -4,6 +4,11 @@ They read the student's public repository through the GitHub API, so they need i
 
 © 2026 Andrés Leiva-Araos. Código bajo licencia MIT (ver LICENSE-CODE).
 """
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
 from checks import _github as gh
 from checks._core import need, run
 
@@ -107,7 +112,32 @@ def p3(ns):
     def program(ns):
         content = gh.text(*_where(ns), "hola.py")
         assert content is not None, "no encuentro `hola.py` en GitHub"
-        assert "print" in content and "Hola, GitHub" in content, "`hola.py` debe mostrar `Hola, GitHub` con `print`"
+        assert "def greeting" in content, "`hola.py` no tiene la función `greeting`: copia el código del enunciado"
+        assert "print" in content, "`hola.py` debe mostrar `Hola, GitHub` con `print`"
+
+    def tests_file(ns):
+        code = gh.text(*_where(ns), "hola.py")
+        tests = gh.text(*_where(ns), "test_hola.py")
+        assert tests is not None, "no encuentro `test_hola.py` en GitHub: ¿hiciste commit y push del archivo?"
+        count = sum(line.strip().startswith("assert ") for line in tests.splitlines())
+        assert count >= 2, f"`test_hola.py` tiene {count} `assert` y debe tener al menos 2"
+        assert code is not None, "no encuentro `hola.py` en GitHub"
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "hola.py").write_text(code, encoding="utf-8")
+            Path(folder, "test_hola.py").write_text(tests, encoding="utf-8")
+            try:
+                result = subprocess.run([sys.executable, "test_hola.py"], cwd=folder, capture_output=True,
+                                        text=True, timeout=20)
+            except subprocess.TimeoutExpired:
+                raise AssertionError("`python test_hola.py` no terminó en 20 segundos")
+        if result.returncode != 0:
+            last = (result.stderr.strip().splitlines() or ["sin mensaje"])[-1]
+            raise AssertionError(f"`python test_hola.py` falla con la versión de GitHub: {last}")
+
+    def test_commit(ns):
+        messages = [gh.message(c) for c in gh.commits(*_where(ns))]
+        assert any(m.startswith("test") and gh.PREFIX.match(m) for m in messages), \
+            "no encuentro un commit con prefijo `test:` (el que agrega `test_hola.py`)"
 
     def history(ns):
         own = [c for c in gh.commits(*_where(ns)) if len(c.get("parents", [])) < 2][:3]
@@ -118,6 +148,8 @@ def p3(ns):
     run("P3 · Construir", [
         ("El README tiene título y las dos secciones", readme),
         ("`.gitignore` ignora `.env` y `__pycache__/`", gitignore),
-        ("`hola.py` muestra `Hola, GitHub`", program),
+        ("`hola.py` tiene la función `greeting` y su `print`", program),
+        ("`test_hola.py` tiene al menos dos `assert` y pasa", tests_file),
+        ("Hay un commit `test:` que agrega las pruebas", test_commit),
         ("Los tres últimos commits que no son merge tienen prefijo convencional", history),
     ], ns)

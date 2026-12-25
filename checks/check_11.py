@@ -4,7 +4,7 @@
 """
 import math
 
-from checks._core import need, run
+from checks._core import need, own_tests, run
 from checks.check_08 import _receipt
 
 
@@ -127,4 +127,4 @@ def p3(ns):
 
     run("P3 · Construir", [("Agrega, suma, descuenta, quita y cuenta unidades", basics),
                            ("Lanza `ValueError` y `KeyError` cuando corresponde", errors),
-                           ("La boleta coincide con la del notebook 08", receipt)], ns)
+                           ("La boleta coincide con la del notebook 08", receipt), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)

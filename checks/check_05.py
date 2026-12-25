@@ -4,7 +4,7 @@
 """
 import copy
 
-from checks._core import need, rerun, run
+from checks._core import need, own_tests, rerun, run
 
 
 # ---------------------------------------------------------------- P0
@@ -134,5 +134,4 @@ def p3(ns):
     run("P3 · Construir", [
         ("`report` tiene las cinco llaves", keys),
         ("Los valores son correctos", values),
-        ("También funciona con otros stocks", other_data),
-    ], ns)
+        ("También funciona con otros stocks", other_data), ("Escribiste al menos dos pruebas propias y pasan", own_tests)], ns)
